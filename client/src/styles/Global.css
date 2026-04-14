@@ -1,0 +1,65 @@
+@import "tailwindcss";
+  
+
+.wave-letter {
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s;
+}
+
+/* WAVE ON HOVER */
+.group:hover .wave-letter {
+  animation: wave 0.5s ease-in-out;
+  animation-delay: calc(var(--i) * 0.05s);
+}
+
+@keyframes wave {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* OPTIONAL: color change */
+.group:hover .wave-letter {
+  color: #2563eb; /* blue */
+}
+@keyframes drop {
+  0% {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+@keyframes up {
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes oklchGlow {
+  0% {
+    background-color: oklch(87.1% 0.15 154.449);
+    box-shadow: 0 0 25px oklch(87.1% 0.15 154.449);
+  }
+
+  50% {
+    background-color: oklch(87.1% 0.15 154.449);
+    box-shadow: 0 0 45px oklch(87.1% 0.15 154.449);
+  }
+
+  100% {
+    background-color: oklch(87.1% 0.15 154.449);
+    box-shadow: 0 0 25px oklch(87.1% 0.15 154.449);
+  }
+}
+
+.animate-oklch-glow {
+  animation: oklchGlow 6s ease-in-out infinite;
+}
